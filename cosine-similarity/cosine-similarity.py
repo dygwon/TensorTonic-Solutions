@@ -4,8 +4,12 @@ def cosine_similarity(a: list, b: list) -> float:
     """
     Returns the cosine similarity as a Python float.
     """
-    res = float(np.dot(a, b) / (np.linalg.norm(a) * np.linalg.norm(b)))
-    if np.isnan(res):
-        res = 0.0
+    # Write code here
+    a = np.asarray(a, dtype=np.float64)
+    b = np.asarray(b, dtype=np.float64)
 
-    return res
+    norm_prod = np.linalg.norm(a) * np.linalg.norm(b)
+    if norm_prod == 0.0:
+        return 0.0
+
+    return np.dot(a, b) / norm_prod
